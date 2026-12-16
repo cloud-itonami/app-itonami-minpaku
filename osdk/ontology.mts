@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-minpaku under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objMinpakuListing = defineObject({
   apiName: "MinpakuListing",
   displayName: "Minpaku Listing",
   pluralDisplayName: "Minpaku Listings",
-  description: "A short-term rental property listing registered as an AT Protocol PDS record.",
+  description: "A short-term rental property registered as an AT Protocol PDS record, representing the physical accommodation available for booking.",
   primaryKeyPropertyApiName: "listingId",
   titlePropertyApiName: "listingId",
   implementsInterfaces: interfaceMapping,
@@ -94,12 +138,16 @@ export const objMinpakuListing = defineObject({
     address: str(),
     nightlyRateUsdc: dbl(),
     maxGuests: int(),
-    isActive: bool(),
+    isAvailable: bool(),
+    registeredAt: ts(),
     operatorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,94 +157,24 @@ export const objMinpakuBooking = defineObject({
   apiName: "MinpakuBooking",
   displayName: "Minpaku Booking",
   pluralDisplayName: "Minpaku Bookings",
-  description: "A booking record linking a guest to a listing for a specific date range.",
+  description: "A reservation record linking a guest to a listing for a specific date range, stored as an AT Protocol PDS record.",
   primaryKeyPropertyApiName: "bookingId",
   titlePropertyApiName: "bookingId",
   implementsInterfaces: interfaceMapping,
   properties: {
     bookingId: str(),
-    guestDid: str(),
     checkInDate: ts(),
     checkOutDate: ts(),
     totalAmountUsdc: dbl(),
     status: str(),
     listingId: str(),
-    guestId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMinpakuSettlement = defineObject({
-  apiName: "MinpakuSettlement",
-  displayName: "Minpaku Settlement",
-  pluralDisplayName: "Minpaku Settlements",
-  description: "An on-chain USDC payment settlement for a booking on Base L2.",
-  primaryKeyPropertyApiName: "settlementId",
-  titlePropertyApiName: "settlementId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    settlementId: str(),
-    txHash: str(),
-    amountUsdc: dbl(),
-    chainId: int(),
-    settledAt: ts(),
-    bookingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMinpakuTithe = defineObject({
-  apiName: "MinpakuTithe",
-  displayName: "Minpaku Tithe",
-  pluralDisplayName: "Minpaku Tithes",
-  description: "A tithe (tithe) distribution record derived from booking revenue.",
-  primaryKeyPropertyApiName: "titheId",
-  titlePropertyApiName: "titheId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    titheId: str(),
-    titheRateBps: int(),
-    titheAmountUsdc: dbl(),
-    recipientAddress: str(),
-    isDistributed: bool(),
-    bookingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMinpakuOperator = defineObject({
-  apiName: "MinpakuOperator",
-  displayName: "Minpaku Operator",
-  pluralDisplayName: "Minpaku Operators",
-  description: "An operator entity that manages listings and bookings within the minpaku platform.",
-  primaryKeyPropertyApiName: "operatorId",
-  titlePropertyApiName: "operatorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    operatorId: str(),
-    displayName: str(),
-    walletAddress: str(),
-    verified: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,20 +184,104 @@ export const objMinpakuGuest = defineObject({
   apiName: "MinpakuGuest",
   displayName: "Minpaku Guest",
   pluralDisplayName: "Minpaku Guests",
-  description: "A guest entity identified by DID who makes bookings on the platform.",
+  description: "A guest identity record associated with bookings, representing the person who reserves and occupies the rental property.",
   primaryKeyPropertyApiName: "guestId",
   titlePropertyApiName: "guestId",
   implementsInterfaces: interfaceMapping,
   properties: {
     guestId: str(),
-    did: str(),
     displayName: str(),
-    totalBookings: int(),
-    firstBookingAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    walletAddress: str(),
+    identityVerified: bool(),
+    registeredAt: ts(),
+    bookingId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMinpakuOperator = defineObject({
+  apiName: "MinpakuOperator",
+  displayName: "Minpaku Operator",
+  pluralDisplayName: "Minpaku Operators",
+  description: "The licensed operator entity responsible for managing listings and ensuring regulatory compliance for short-term rental.",
+  primaryKeyPropertyApiName: "operatorId",
+  titlePropertyApiName: "operatorId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    operatorId: str(),
+    operatorName: str(),
+    licenseNumber: str(),
+    isVerified: bool(),
+    verifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMinpakuSettlement = defineObject({
+  apiName: "MinpakuSettlement",
+  displayName: "Minpaku Settlement",
+  pluralDisplayName: "Minpaku Settlements",
+  description: "An on-chain USDC payment settlement record for a completed booking, executed on Base L2.",
+  primaryKeyPropertyApiName: "settlementId",
+  titlePropertyApiName: "settlementId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    settlementId: str(),
+    txHash: str(),
+    amountUsdc: dbl(),
+    settledAt: ts(),
+    isFinalized: bool(),
+    bookingId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMinpakuTithe = defineObject({
+  apiName: "MinpakuTithe",
+  displayName: "Minpaku Tithe",
+  pluralDisplayName: "Minpaku Tithes",
+  description: "A tithe distribution record representing a percentage of settlement revenue allocated to the governing organization.",
+  primaryKeyPropertyApiName: "titheId",
+  titlePropertyApiName: "titheId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    titheId: str(),
+    titheRate: dbl(),
+    titheAmountUsdc: dbl(),
+    distributedAt: ts(),
+    isDistributed: bool(),
+    settlementId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -248,42 +310,19 @@ export const linkListingHasBookings = defineLink({
   manyForeignKeyProperty: "listingId",
 });
 
-export const linkBookingHasSettlement = defineLink({
-  apiName: "bookingHasSettlement",
+export const linkBookingHasGuest = defineLink({
+  apiName: "bookingHasGuest",
   one: {
     object: objMinpakuBooking,
     metadata: {
-      apiName: "settlements",
-      displayName: "settlements",
-      pluralDisplayName: "settlements",
+      apiName: "guests",
+      displayName: "guests",
+      pluralDisplayName: "guests",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMinpakuSettlement,
-    metadata: {
-      apiName: "booking",
-      displayName: "booking",
-      pluralDisplayName: "booking",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "bookingId",
-});
-
-export const linkBookingGeneratesTithe = defineLink({
-  apiName: "bookingGeneratesTithe",
-  one: {
-    object: objMinpakuBooking,
-    metadata: {
-      apiName: "titheRecords",
-      displayName: "titheRecords",
-      pluralDisplayName: "titheRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMinpakuTithe,
+    object: objMinpakuGuest,
     metadata: {
       apiName: "booking",
       displayName: "booking",
@@ -317,34 +356,103 @@ export const linkOperatorManagesListing = defineLink({
   manyForeignKeyProperty: "operatorId",
 });
 
-export const linkGuestMakesBooking = defineLink({
-  apiName: "guestMakesBooking",
+export const linkBookingHasSettlement = defineLink({
+  apiName: "bookingHasSettlement",
   one: {
-    object: objMinpakuGuest,
+    object: objMinpakuBooking,
     metadata: {
-      apiName: "bookings",
-      displayName: "bookings",
-      pluralDisplayName: "bookings",
+      apiName: "settlements",
+      displayName: "settlements",
+      pluralDisplayName: "settlements",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMinpakuBooking,
+    object: objMinpakuSettlement,
     metadata: {
-      apiName: "guest",
-      displayName: "guest",
-      pluralDisplayName: "guest",
+      apiName: "booking",
+      displayName: "booking",
+      pluralDisplayName: "booking",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "guestId",
+  manyForeignKeyProperty: "bookingId",
+});
+
+export const linkSettlementGeneratesTithe = defineLink({
+  apiName: "settlementGeneratesTithe",
+  one: {
+    object: objMinpakuSettlement,
+    metadata: {
+      apiName: "titheRecords",
+      displayName: "titheRecords",
+      pluralDisplayName: "titheRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMinpakuTithe,
+    metadata: {
+      apiName: "settlement",
+      displayName: "settlement",
+      pluralDisplayName: "settlement",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "settlementId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "minpakuShortTermRentalToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "minpakuShortTermRentalGovernedRecords",
+      displayName: "minpakuShortTermRentalGovernedRecords",
+      pluralDisplayName: "minpakuShortTermRentalGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMinpakuListing,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "minpakuShortTermRentalToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "minpakuShortTermRentalDomainItems",
+      displayName: "minpakuShortTermRentalDomainItems",
+      pluralDisplayName: "minpakuShortTermRentalDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMinpakuListing,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterMinpakuListing = defineCreateObjectAction({
   objectType: objMinpakuListing,
   apiName: "register-minpaku-listing",
   displayName: "Register Minpaku Listing",
-  description: "Register a new short-term rental property listing as an AT Protocol PDS record.",
+  description: "Creates a new minpaku listing record as an AT Protocol PDS record, binding it to a verified operator.",
   status: "active",
   parameterConfiguration: {
     listingId: reqStr(),
@@ -363,13 +471,13 @@ export const actionCreateMinpakuBooking = defineCreateObjectAction({
   objectType: objMinpakuBooking,
   apiName: "create-minpaku-booking",
   displayName: "Create Minpaku Booking",
-  description: "Create a new booking for a guest against an active listing.",
+  description: "Creates a new booking record linking a guest to an available listing for the specified date range.",
   status: "active",
   parameterConfiguration: {
     bookingId: reqStr(),
-    guestDid: reqStr(),
     checkInDate: reqTs(),
     checkOutDate: reqTs(),
+    totalAmountUsdc: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,13 +490,13 @@ export const actionSettleMinpakuBooking = defineCreateObjectAction({
   objectType: objMinpakuSettlement,
   apiName: "settle-minpaku-booking",
   displayName: "Settle Minpaku Booking",
-  description: "Execute an on-chain USDC payment settlement for a confirmed booking on Base L2.",
+  description: "Executes an on-chain USDC payment settlement for a confirmed booking on Base L2.",
   status: "active",
   parameterConfiguration: {
     settlementId: reqStr(),
     txHash: reqStr(),
     amountUsdc: reqDbl(),
-    chainId: reqInt(),
+    settledAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +509,13 @@ export const actionDistributeMinpakuTithe = defineCreateObjectAction({
   objectType: objMinpakuTithe,
   apiName: "distribute-minpaku-tithe",
   displayName: "Distribute Minpaku Tithe",
-  description: "Distribute a calculated tithe amount from booking revenue to the designated recipient.",
+  description: "Calculates and distributes the tithe portion from a finalized settlement to the governing organization.",
   status: "active",
   parameterConfiguration: {
     titheId: reqStr(),
-    titheRateBps: reqInt(),
+    titheRate: reqDbl(),
     titheAmountUsdc: reqDbl(),
-    recipientAddress: reqStr(),
+    distributedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +528,13 @@ export const actionVerifyMinpakuOperator = defineCreateObjectAction({
   objectType: objMinpakuOperator,
   apiName: "verify-minpaku-operator",
   displayName: "Verify Minpaku Operator",
-  description: "Verify the identity and wallet binding of a platform operator.",
+  description: "Verifies a minpaku operator's license and regulatory compliance, enabling them to manage listings.",
   status: "active",
   parameterConfiguration: {
     operatorId: reqStr(),
-    displayName: reqStr(),
-    walletAddress: reqStr(),
-    verified: reqBool(),
+    operatorName: reqStr(),
+    licenseNumber: reqStr(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -17,6 +17,12 @@ export namespace registerMinpakuListing {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +47,8 @@ export namespace registerMinpakuListing {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isAvailable: {
+      displayName: 'IsAvailable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -65,8 +71,26 @@ export namespace registerMinpakuListing {
       nullable: false;
       type: 'double';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     operatorId: {
       displayName: 'OperatorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +116,12 @@ export namespace registerMinpakuListing {
   };
 
   /**
-   * Register a new short-term rental property listing as an AT Protocol PDS record.
+   * Creates a new minpaku listing record as an AT Protocol PDS record, binding it to a verified operator.
    */
   export interface Params {
     readonly address: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,7 +131,7 @@ export namespace registerMinpakuListing {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly listingId: ActionParam.PrimitiveType<'string'>;
 
@@ -113,7 +139,13 @@ export namespace registerMinpakuListing {
 
     readonly nightlyRateUsdc: ActionParam.PrimitiveType<'double'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +157,7 @@ export namespace registerMinpakuListing {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new short-term rental property listing as an AT Protocol PDS record.
+     * Creates a new minpaku listing record as an AT Protocol PDS record, binding it to a verified operator.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerMinpakuListing.Params,
@@ -140,22 +172,26 @@ export namespace registerMinpakuListing {
 }
 
 /**
- * Register a new short-term rental property listing as an AT Protocol PDS record.
+ * Creates a new minpaku listing record as an AT Protocol PDS record, binding it to a verified operator.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} address
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
  * @param {ActionParam.PrimitiveType<"string">} listingId
  * @param {ActionParam.PrimitiveType<"integer">} [maxGuests]
  * @param {ActionParam.PrimitiveType<"double">} nightlyRateUsdc
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [operatorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +199,7 @@ export namespace registerMinpakuListing {
 export interface registerMinpakuListing extends ActionDefinition<registerMinpakuListing.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerMinpakuListing';
-    description: 'Register a new short-term rental property listing as an AT Protocol PDS record.';
+    description: 'Creates a new minpaku listing record as an AT Protocol PDS record, binding it to a verified operator.';
     displayName: 'Register Minpaku Listing';
     modifiedEntities: {
       MinpakuListing: {

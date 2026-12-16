@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-minpaku-v1",
   "ontologyApiName": "cloudItonamiAppItonamiMinpaku",
-  "ontologySha256": "feb3e1132341cb272aeef7244ac15a53f835845a3cc8db45418a6e77b02344a9",
-  "ontologyMetadataSha256": "648ddcd81c50e1449fb102dda8a63504d418698b94d2b1f72113678131fa8d59",
-  "sdkTreeSha256": "3458c95a5b710f53f4b74c0650fb07b0657ef41322f3848552ab5e15aeec2bf3",
-  "fileCount": 19,
+  "ontologySha256": "2e8bb8a55ca6ab72f77ef56ebca6fc25b95f6dead78440a9cfce9c86e5121abc",
+  "ontologyMetadataSha256": "019a254e5d221541f0843087c683ed939058faee5a3908ecd53392bd57332d6e",
+  "sdkTreeSha256": "91c44b3db2a6be7a35c801f463a0f4a9513565db27b9e24568ea50c52686cb0c",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "60bd4c42a2239cd02b434fcceb6b7079736bbcbf9867078ae97756411c885e08"
+      "sha256": "6243b06afaeeab9952284ca1fecc064c8a791a08ac82c5f64a1f72eec5537b27"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/createMinpakuBooking.ts",
-      "sha256": "ebc518307c8f21d3e1a6145c0d4bb509d1150dbbef32a9428fad423e495715aa"
+      "sha256": "c91cef3a8f46cb3d7dba191aa176bbadc2903dcee6b30e8bd3c2deba7bddc111"
     },
     {
       "path": "sdk/ontology/actions/distributeMinpakuTithe.ts",
-      "sha256": "3c58221b06abe01353eaa82fc71fbc08224f959f6810e1b95b1716059930044d"
+      "sha256": "53ca5d0ddb4404cbd4d5b7ce44aec48db7f0298822834daccacda31a5697da4f"
     },
     {
       "path": "sdk/ontology/actions/registerMinpakuListing.ts",
-      "sha256": "ad626203ecee9d08d30302a1dfcba9ff37ba0aa4b78683800b487c6f6c04a612"
+      "sha256": "425efd4fa581a8b824ddbd3e4dbd930424e3a77024e0af2bf420fe0921131672"
     },
     {
       "path": "sdk/ontology/actions/settleMinpakuBooking.ts",
-      "sha256": "adc1dc88366608a9be20f41e74e1282f185a1284cf74144f9a327731879dfd10"
+      "sha256": "7ada67fb74ed52139805c1872e8ea52c928f8b99c68564189cd10aa5a653bb77"
     },
     {
       "path": "sdk/ontology/actions/verifyMinpakuOperator.ts",
-      "sha256": "2752eeec04f1ebcc1ce9cd0ddc2a217ecaa177ca81825d885a4a1f2501f16c17"
+      "sha256": "4fa360f3177c6508e46877fc7a43179eba6fdfb324ea352442d35abc00203c9f"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "a88edea39bb99b92441c45d3e8469985acf3916f735d56e28409a6c75d912411"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "691264b2f010569761acef99d87b29eaab2d1d0a8c2a5d262371c5b989df4d34"
+      "sha256": "38d77b5a3d5dd0ad1a9d44d7740fb95aa812892e46cdf2b7d0b865142c145a3e"
     },
     {
       "path": "sdk/ontology/objects/MinpakuBooking.ts",
-      "sha256": "dc7928595c423c849a1db323613a966dac83b244fec5268fe4f8d62b8dd1d8b0"
+      "sha256": "0d64c9dee8e3d9bbd4d697eadacff560191c59156c3af5e5212129b81da11380"
     },
     {
       "path": "sdk/ontology/objects/MinpakuGuest.ts",
-      "sha256": "fc4ac8595ca9a4f5a8e45c66a8e4fe08351cc5bf232c1de1a60357af65922c83"
+      "sha256": "163a43f0ac20da8e6b9d504f40f7956757a88054ab88491d69aebdb15a4f8905"
     },
     {
       "path": "sdk/ontology/objects/MinpakuListing.ts",
-      "sha256": "5244abaffc76f738b4602fb06e9b8280d76864b4285b096f47d83ad0abd193c8"
+      "sha256": "077b3ca0c402259a456215da15c44b1936d9ad4921bfa70776d5634154f138ff"
     },
     {
       "path": "sdk/ontology/objects/MinpakuOperator.ts",
-      "sha256": "250bb93c6a3c78d9ddadc156cecfd22469c7335a23ec4fb263cce0709f97a5e6"
+      "sha256": "9dee06a3396f07ba7b4f225fe479c0af7f33baa8fb3d8c8c5b722a170c404fc2"
     },
     {
       "path": "sdk/ontology/objects/MinpakuSettlement.ts",
-      "sha256": "d3656a5ba8a127d45cd5bc3fb8e791d5b3b95b4fcec81ed2c5d8de09a4931b37"
+      "sha256": "0ddee0ed7ec7e54ccd5ba94371b101cf4183ffdede514c6a9ec704e46471c498"
     },
     {
       "path": "sdk/ontology/objects/MinpakuTithe.ts",
-      "sha256": "59d9670989a5cb4c807524a7f96a4b5fc5882b1c87c8d076ee47017e80c09750"
+      "sha256": "4a2e9ad8d5d115533f2a5c9f14f521acb94ae63d6b8199b5ad295c9a235ba54b"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "d489f1d25947794ec7d3133b863872cf030d0d94755d3aca7a3bdab7619dc9f4"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "d72c1cb20654dfea41e663f3ace529772d561f00aaff660a0412895e8844bc21"
     },
     {
       "path": "sdk/ontology/queries.ts",

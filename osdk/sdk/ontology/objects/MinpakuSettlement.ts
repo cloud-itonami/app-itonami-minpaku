@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MinpakuBooking } from './MinpakuBooking.js';
+import type { MinpakuTithe } from './MinpakuTithe.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,11 +20,14 @@ export namespace MinpakuSettlement {
   export type PropertyKeys =
     | 'amountUsdc'
     | 'bookingId'
-    | 'chainId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'settledAt'
     | 'settlementId'
     | 'txHash'
@@ -32,6 +36,7 @@ export namespace MinpakuSettlement {
 
   export interface Links {
     readonly booking: $SingleLinkAccessor<MinpakuBooking>;
+    readonly titheRecords: MinpakuTithe.ObjectSet;
   }
 
   export interface Props {
@@ -50,9 +55,9 @@ export namespace MinpakuSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'ChainId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainId: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,6 +82,24 @@ export namespace MinpakuSettlement {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsFinalized'
+     */
+    readonly isFinalized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface MinpakuSettlement extends $ObjectTypeDefinition {
     strictProps: MinpakuSettlement.StrictProps;
     requiredProps: 'settlementId';
     apiName: 'MinpakuSettlement';
-    description: 'An on-chain USDC payment settlement for a booking on Base L2.';
+    description: 'An on-chain USDC payment settlement record for a completed booking, executed on Base L2.';
     displayName: 'Minpaku Settlement';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface MinpakuSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       booking: $ObjectMetadata.Link<MinpakuBooking, false>;
+      titheRecords: $ObjectMetadata.Link<MinpakuTithe, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'settlementId';
@@ -173,9 +197,9 @@ export interface MinpakuSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChainId'
+       *   display name: 'CanonicalTargetId'
        */
-      chainId: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +224,24 @@ export interface MinpakuSettlement extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsFinalized'
+       */
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

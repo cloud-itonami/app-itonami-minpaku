@@ -17,6 +17,12 @@ export namespace createMinpakuBooking {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     checkInDate: {
       displayName: 'CheckInDate';
       multiplicity: false;
@@ -53,20 +59,20 @@ export namespace createMinpakuBooking {
       nullable: false;
       type: 'string';
     };
-    guestDid: {
-      displayName: 'GuestDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    guestId: {
-      displayName: 'GuestId';
+    listingId: {
+      displayName: 'ListingId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    listingId: {
-      displayName: 'ListingId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,7 +86,7 @@ export namespace createMinpakuBooking {
     totalAmountUsdc: {
       displayName: 'TotalAmountUsdc';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     updatedAt: {
@@ -98,10 +104,12 @@ export namespace createMinpakuBooking {
   };
 
   /**
-   * Create a new booking for a guest against an active listing.
+   * Creates a new booking record linking a guest to an available listing for the specified date range.
    */
   export interface Params {
     readonly bookingId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly checkInDate: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -115,15 +123,15 @@ export namespace createMinpakuBooking {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guestDid: ActionParam.PrimitiveType<'string'>;
-
-    readonly guestId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly listingId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalAmountUsdc?: ActionParam.PrimitiveType<'double'> | null;
+    readonly totalAmountUsdc: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace createMinpakuBooking {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new booking for a guest against an active listing.
+     * Creates a new booking record linking a guest to an available listing for the specified date range.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createMinpakuBooking.Params,
@@ -148,31 +156,32 @@ export namespace createMinpakuBooking {
 }
 
 /**
- * Create a new booking for a guest against an active listing.
+ * Creates a new booking record linking a guest to an available listing for the specified date range.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} bookingId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} checkInDate
  * @param {ActionParam.PrimitiveType<"timestamp">} checkOutDate
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guestDid
- * @param {ActionParam.PrimitiveType<"string">} [guestId]
  * @param {ActionParam.PrimitiveType<"string">} [listingId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [status]
- * @param {ActionParam.PrimitiveType<"double">} [totalAmountUsdc]
+ * @param {ActionParam.PrimitiveType<"double">} totalAmountUsdc
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createMinpakuBooking extends ActionDefinition<createMinpakuBooking.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createMinpakuBooking';
-    description: 'Create a new booking for a guest against an active listing.';
+    description: 'Creates a new booking record linking a guest to an available listing for the specified date range.';
     displayName: 'Create Minpaku Booking';
     modifiedEntities: {
       MinpakuBooking: {

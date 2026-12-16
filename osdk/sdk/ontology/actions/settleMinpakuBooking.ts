@@ -23,11 +23,11 @@ export namespace settleMinpakuBooking {
       nullable: true;
       type: 'string';
     };
-    chainId: {
-      displayName: 'ChainId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,10 +53,28 @@ export namespace settleMinpakuBooking {
       nullable: false;
       type: 'string';
     };
+    isFinalized: {
+      displayName: 'IsFinalized';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     settledAt: {
       displayName: 'SettledAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     settlementId: {
@@ -86,14 +104,14 @@ export namespace settleMinpakuBooking {
   };
 
   /**
-   * Execute an on-chain USDC payment settlement for a confirmed booking on Base L2.
+   * Executes an on-chain USDC payment settlement for a confirmed booking on Base L2.
    */
   export interface Params {
     readonly amountUsdc: ActionParam.PrimitiveType<'double'>;
 
     readonly bookingId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly chainId: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,7 +121,13 @@ export namespace settleMinpakuBooking {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly settledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settledAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly settlementId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace settleMinpakuBooking {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute an on-chain USDC payment settlement for a confirmed booking on Base L2.
+     * Executes an on-chain USDC payment settlement for a confirmed booking on Base L2.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: settleMinpakuBooking.Params,
@@ -132,7 +156,7 @@ export namespace settleMinpakuBooking {
 }
 
 /**
- * Execute an on-chain USDC payment settlement for a confirmed booking on Base L2.
+ * Executes an on-chain USDC payment settlement for a confirmed booking on Base L2.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,12 +164,15 @@ export namespace settleMinpakuBooking {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} amountUsdc
  * @param {ActionParam.PrimitiveType<"string">} [bookingId]
- * @param {ActionParam.PrimitiveType<"integer">} chainId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [settledAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} settledAt
  * @param {ActionParam.PrimitiveType<"string">} settlementId
  * @param {ActionParam.PrimitiveType<"string">} txHash
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace settleMinpakuBooking {
 export interface settleMinpakuBooking extends ActionDefinition<settleMinpakuBooking.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'settleMinpakuBooking';
-    description: 'Execute an on-chain USDC payment settlement for a confirmed booking on Base L2.';
+    description: 'Executes an on-chain USDC payment settlement for a confirmed booking on Base L2.';
     displayName: 'Settle Minpaku Booking';
     modifiedEntities: {
       MinpakuSettlement: {

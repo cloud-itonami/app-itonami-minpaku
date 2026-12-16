@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MinpakuBooking } from './MinpakuBooking.js';
 import type { MinpakuOperator } from './MinpakuOperator.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +21,28 @@ import type {
 export namespace MinpakuListing {
   export type PropertyKeys =
     | 'address'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isAvailable'
     | 'listingId'
     | 'maxGuests'
     | 'nightlyRateUsdc'
+    | 'ontologyVerificationState'
     | 'operatorId'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly bookings: MinpakuBooking.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly operator: $SingleLinkAccessor<MinpakuOperator>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -44,6 +52,12 @@ export namespace MinpakuListing {
      *   display name: 'Address'
      */
     readonly address: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +85,9 @@ export namespace MinpakuListing {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsAvailable'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isAvailable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +109,27 @@ export namespace MinpakuListing {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OperatorId'
      */
     readonly operatorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +178,7 @@ export interface MinpakuListing extends $ObjectTypeDefinition {
     strictProps: MinpakuListing.StrictProps;
     requiredProps: 'listingId';
     apiName: 'MinpakuListing';
-    description: 'A short-term rental property listing registered as an AT Protocol PDS record.';
+    description: 'A short-term rental property registered as an AT Protocol PDS record, representing the physical accommodation available for booking.';
     displayName: 'Minpaku Listing';
     icon: {
       type: 'blueprint';
@@ -155,14 +187,16 @@ export interface MinpakuListing extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       bookings: $ObjectMetadata.Link<MinpakuBooking, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       operator: $ObjectMetadata.Link<MinpakuOperator, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'listingId';
@@ -174,6 +208,12 @@ export interface MinpakuListing extends $ObjectTypeDefinition {
        *   display name: 'Address'
        */
       address: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,9 +241,9 @@ export interface MinpakuListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsAvailable'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +265,27 @@ export interface MinpakuListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OperatorId'
        */
       operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
