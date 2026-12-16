@@ -6,71 +6,74 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-minpaku")
   (:iri-base "https://itonami.cloud/ns/minpaku-short-term-rental#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :minpaku-short-term-rental/MinpakuListing
     (:extends [:kotoba/Resource])
-    (:implements [:minpaku-short-term-rental/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :minpaku-short-term-rental/listingId)
-    (:required [:minpaku-short-term-rental/listingId :minpaku-short-term-rental/title :minpaku-short-term-rental/address :minpaku-short-term-rental/nightlyRateUsdc :minpaku-short-term-rental/maxGuests :minpaku-short-term-rental/isActive :minpaku-short-term-rental/operatorId])
-    (:invariant "A listing must have a valid address and a positive nightlyRateUsdc before activation.")
-    (:meaning "S-form specification for listing records"))
+    (:required [:minpaku-short-term-rental/listingId :minpaku-short-term-rental/title :minpaku-short-term-rental/address :minpaku-short-term-rental/nightlyRateUsdc :minpaku-short-term-rental/maxGuests :minpaku-short-term-rental/isAvailable :minpaku-short-term-rental/registeredAt :minpaku-short-term-rental/operatorId])
+    (:invariant "A listing must be bound to a verified operator and cannot be created without a valid license reference.")
+    (:meaning "governed-artifact"))
 
   (class :minpaku-short-term-rental/MinpakuBooking
     (:extends [:kotoba/Resource])
-    (:implements [:minpaku-short-term-rental/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :minpaku-short-term-rental/bookingId)
-    (:required [:minpaku-short-term-rental/bookingId :minpaku-short-term-rental/guestDid :minpaku-short-term-rental/checkInDate :minpaku-short-term-rental/checkOutDate :minpaku-short-term-rental/totalAmountUsdc :minpaku-short-term-rental/status :minpaku-short-term-rental/listingId :minpaku-short-term-rental/guestId])
-    (:invariant "checkOutDate must be strictly after checkInDate and totalAmountUsdc must equal nightlyRateUsdc multiplied by the number of nights.")
-    (:meaning "S-form specification for booking records"))
-
-  (class :minpaku-short-term-rental/MinpakuSettlement
-    (:extends [:kotoba/Resource])
-    (:implements [:minpaku-short-term-rental/DomainGovernedArtifact])
-    (:primary-key :minpaku-short-term-rental/settlementId)
-    (:required [:minpaku-short-term-rental/settlementId :minpaku-short-term-rental/txHash :minpaku-short-term-rental/amountUsdc :minpaku-short-term-rental/chainId :minpaku-short-term-rental/settledAt :minpaku-short-term-rental/bookingId])
-    (:invariant "A settlement is only valid when its txHash is non-empty and amountUsdc matches the associated booking's totalAmountUsdc.")
-    (:meaning "S-form specification for on-chain settlement records"))
-
-  (class :minpaku-short-term-rental/MinpakuTithe
-    (:extends [:kotoba/Resource])
-    (:implements [:minpaku-short-term-rental/DomainGovernedArtifact])
-    (:primary-key :minpaku-short-term-rental/titheId)
-    (:required [:minpaku-short-term-rental/titheId :minpaku-short-term-rental/titheRateBps :minpaku-short-term-rental/titheAmountUsdc :minpaku-short-term-rental/recipientAddress :minpaku-short-term-rental/isDistributed :minpaku-short-term-rental/bookingId])
-    (:invariant "titheRateBps must be between 0 and 10000 and titheAmountUsdc must be non-negative.")
-    (:meaning "S-form specification for tithe distribution records"))
-
-  (class :minpaku-short-term-rental/MinpakuOperator
-    (:extends [:kotoba/Resource])
-    (:implements [:minpaku-short-term-rental/DomainGovernedArtifact])
-    (:primary-key :minpaku-short-term-rental/operatorId)
-    (:required [:minpaku-short-term-rental/operatorId :minpaku-short-term-rental/displayName :minpaku-short-term-rental/walletAddress :minpaku-short-term-rental/verified :minpaku-short-term-rental/registeredAt])
-    (:invariant "An operator cannot be verified until walletAddress is set and displayName is non-empty.")
-    (:meaning "S-form specification for operator identity records"))
+    (:required [:minpaku-short-term-rental/bookingId :minpaku-short-term-rental/checkInDate :minpaku-short-term-rental/checkOutDate :minpaku-short-term-rental/totalAmountUsdc :minpaku-short-term-rental/status :minpaku-short-term-rental/listingId])
+    (:invariant "A booking can only be created when the listing is available, the guest is registered, and the date range does not overlap existing bookings.")
+    (:meaning "governed-artifact"))
 
   (class :minpaku-short-term-rental/MinpakuGuest
     (:extends [:kotoba/Resource])
-    (:implements [:minpaku-short-term-rental/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :minpaku-short-term-rental/guestId)
-    (:required [:minpaku-short-term-rental/guestId :minpaku-short-term-rental/did :minpaku-short-term-rental/displayName :minpaku-short-term-rental/totalBookings :minpaku-short-term-rental/firstBookingAt])
+    (:required [:minpaku-short-term-rental/guestId :minpaku-short-term-rental/displayName :minpaku-short-term-rental/walletAddress :minpaku-short-term-rental/identityVerified :minpaku-short-term-rental/registeredAt :minpaku-short-term-rental/bookingId])
+    (:invariant "A settlement requires a confirmed booking and must be executed on-chain with a valid transaction hash before tithe distribution.")
+    (:meaning "governed-artifact"))
+
+  (class :minpaku-short-term-rental/MinpakuOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minpaku-short-term-rental/operatorId)
+    (:required [:minpaku-short-term-rental/operatorId :minpaku-short-term-rental/operatorName :minpaku-short-term-rental/licenseNumber :minpaku-short-term-rental/isVerified :minpaku-short-term-rental/verifiedAt])
+    (:invariant "A tithe can only be distributed from a finalized settlement and the amount must equal the tithe rate multiplied by the settlement amount.")
+    (:meaning "governed-artifact"))
+
+  (class :minpaku-short-term-rental/MinpakuSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minpaku-short-term-rental/settlementId)
+    (:required [:minpaku-short-term-rental/settlementId :minpaku-short-term-rental/txHash :minpaku-short-term-rental/amountUsdc :minpaku-short-term-rental/settledAt :minpaku-short-term-rental/isFinalized :minpaku-short-term-rental/bookingId])
+    (:invariant "An operator must pass verification before any listing can be registered under their management.")
+    (:meaning "governed-artifact"))
+
+  (class :minpaku-short-term-rental/MinpakuTithe
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minpaku-short-term-rental/titheId)
+    (:required [:minpaku-short-term-rental/titheId :minpaku-short-term-rental/titheRate :minpaku-short-term-rental/titheAmountUsdc :minpaku-short-term-rental/distributedAt :minpaku-short-term-rental/isDistributed :minpaku-short-term-rental/settlementId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A guest entity identified by DID who makes bookings on the platform."))
+    (:meaning "A tithe distribution record representing a percentage of settlement revenue allocated to the governing organization."))
 
   (relation :minpaku-short-term-rental/listingHasBookings
     (:from :minpaku-short-term-rental/MinpakuListing)
     (:to :minpaku-short-term-rental/MinpakuBooking)
     (:foreign-key :minpaku-short-term-rental/listingId))
 
-  (relation :minpaku-short-term-rental/bookingHasSettlement
+  (relation :minpaku-short-term-rental/bookingHasGuest
     (:from :minpaku-short-term-rental/MinpakuBooking)
-    (:to :minpaku-short-term-rental/MinpakuSettlement)
-    (:foreign-key :minpaku-short-term-rental/bookingId))
-
-  (relation :minpaku-short-term-rental/bookingGeneratesTithe
-    (:from :minpaku-short-term-rental/MinpakuBooking)
-    (:to :minpaku-short-term-rental/MinpakuTithe)
+    (:to :minpaku-short-term-rental/MinpakuGuest)
     (:foreign-key :minpaku-short-term-rental/bookingId))
 
   (relation :minpaku-short-term-rental/operatorManagesListing
@@ -78,39 +81,56 @@
     (:to :minpaku-short-term-rental/MinpakuListing)
     (:foreign-key :minpaku-short-term-rental/operatorId))
 
-  (relation :minpaku-short-term-rental/guestMakesBooking
-    (:from :minpaku-short-term-rental/MinpakuGuest)
-    (:to :minpaku-short-term-rental/MinpakuBooking)
-    (:foreign-key :minpaku-short-term-rental/guestId))
+  (relation :minpaku-short-term-rental/bookingHasSettlement
+    (:from :minpaku-short-term-rental/MinpakuBooking)
+    (:to :minpaku-short-term-rental/MinpakuSettlement)
+    (:foreign-key :minpaku-short-term-rental/bookingId))
+
+  (relation :minpaku-short-term-rental/settlementGeneratesTithe
+    (:from :minpaku-short-term-rental/MinpakuSettlement)
+    (:to :minpaku-short-term-rental/MinpakuTithe)
+    (:foreign-key :minpaku-short-term-rental/settlementId))
+
+  (cross-relation :minpaku-short-term-rental/minpakuShortTermRentalToRepositoryAnchor
+    (:from :minpaku-short-term-rental/MinpakuListing)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :minpaku-short-term-rental/repositoryAnchorId))
+
+  (cross-relation :minpaku-short-term-rental/minpakuShortTermRentalToCanonicalParent
+    (:from :minpaku-short-term-rental/MinpakuListing)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :minpaku-short-term-rental/canonicalTargetId))
 
   (action :minpaku-short-term-rental/register-minpaku-listing
     (:target :minpaku-short-term-rental/MinpakuListing)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new short-term rental property listing as an AT Protocol PDS record."))
+    (:meaning "Creates a new minpaku listing record as an AT Protocol PDS record, binding it to a verified operator."))
 
   (action :minpaku-short-term-rental/create-minpaku-booking
     (:target :minpaku-short-term-rental/MinpakuBooking)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new booking for a guest against an active listing."))
+    (:meaning "Creates a new booking record linking a guest to an available listing for the specified date range."))
 
   (action :minpaku-short-term-rental/settle-minpaku-booking
     (:target :minpaku-short-term-rental/MinpakuSettlement)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute an on-chain USDC payment settlement for a confirmed booking on Base L2."))
+    (:meaning "Executes an on-chain USDC payment settlement for a confirmed booking on Base L2."))
 
   (action :minpaku-short-term-rental/distribute-minpaku-tithe
     (:target :minpaku-short-term-rental/MinpakuTithe)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Distribute a calculated tithe amount from booking revenue to the designated recipient."))
+    (:meaning "Calculates and distributes the tithe portion from a finalized settlement to the governing organization."))
 
   (action :minpaku-short-term-rental/verify-minpaku-operator
     (:target :minpaku-short-term-rental/MinpakuOperator)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Verify the identity and wallet binding of a platform operator."))
+    (:meaning "Verifies a minpaku operator's license and regulatory compliance, enabling them to manage listings."))
 
 )

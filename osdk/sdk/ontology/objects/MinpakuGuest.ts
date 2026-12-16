@@ -17,35 +17,45 @@ import type {
 
 export namespace MinpakuGuest {
   export type PropertyKeys =
+    | 'bookingId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'did'
     | 'displayName'
     | 'egressPermitted'
     | 'executionMode'
-    | 'firstBookingAt'
     | 'governanceStatus'
     | 'guestId'
-    | 'totalBookings'
+    | 'identityVerified'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'walletAddress';
 
   export interface Links {
-    readonly bookings: MinpakuBooking.ObjectSet;
+    readonly booking: $SingleLinkAccessor<MinpakuBooking>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'BookingId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly bookingId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Did'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly did: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +77,6 @@ export namespace MinpakuGuest {
     /**
      *   property status: active
      *
-     *   display name: 'FirstBookingAt'
-     */
-    readonly firstBookingAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -85,9 +89,27 @@ export namespace MinpakuGuest {
     /**
      *   property status: active
      *
-     *   display name: 'TotalBookings'
+     *   display name: 'IdentityVerified'
      */
-    readonly totalBookings: $PropType['integer'] | undefined;
+    readonly identityVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +122,12 @@ export namespace MinpakuGuest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WalletAddress'
+     */
+    readonly walletAddress: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface MinpakuGuest extends $ObjectTypeDefinition {
     strictProps: MinpakuGuest.StrictProps;
     requiredProps: 'guestId';
     apiName: 'MinpakuGuest';
-    description: 'A guest entity identified by DID who makes bookings on the platform.';
+    description: 'A guest identity record associated with bookings, representing the person who reserves and occupies the rental property.';
     displayName: 'Minpaku Guest';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface MinpakuGuest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bookings: $ObjectMetadata.Link<MinpakuBooking, true>;
+      booking: $ObjectMetadata.Link<MinpakuBooking, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'guestId';
@@ -154,15 +182,21 @@ export interface MinpakuGuest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'BookingId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Did'
+       *   display name: 'CanonicalTargetId'
        */
-      did: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +218,6 @@ export interface MinpakuGuest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FirstBookingAt'
-       */
-      firstBookingAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +230,27 @@ export interface MinpakuGuest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalBookings'
+       *   display name: 'IdentityVerified'
        */
-      totalBookings: $PropertyDef<'integer', 'nullable', 'single'>;
+      identityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +263,12 @@ export interface MinpakuGuest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WalletAddress'
+       */
+      walletAddress: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MinpakuGuest';
     status: 'ACTIVE';

@@ -17,17 +17,20 @@ import type {
 
 export namespace MinpakuOperator {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isVerified'
+    | 'licenseNumber'
+    | 'ontologyVerificationState'
     | 'operatorId'
-    | 'registeredAt'
+    | 'operatorName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verified'
-    | 'walletAddress';
+    | 'verifiedAt';
 
   export interface Links {
     readonly managedListings: MinpakuListing.ObjectSet;
@@ -37,15 +40,15 @@ export namespace MinpakuOperator {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'CreatedAt'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +70,39 @@ export namespace MinpakuOperator {
     /**
      *   property status: active
      *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LicenseNumber'
+     */
+    readonly licenseNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OperatorId'
      */
     readonly operatorId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OperatorName'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly operatorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,15 +118,9 @@ export namespace MinpakuOperator {
     /**
      *   property status: active
      *
-     *   display name: 'Verified'
+     *   display name: 'VerifiedAt'
      */
-    readonly verified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WalletAddress'
-     */
-    readonly walletAddress: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface MinpakuOperator extends $ObjectTypeDefinition {
     strictProps: MinpakuOperator.StrictProps;
     requiredProps: 'operatorId';
     apiName: 'MinpakuOperator';
-    description: 'An operator entity that manages listings and bookings within the minpaku platform.';
+    description: 'The licensed operator entity responsible for managing listings and ensuring regulatory compliance for short-term rental.';
     displayName: 'Minpaku Operator';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface MinpakuOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       managedListings: $ObjectMetadata.Link<MinpakuListing, true>;
@@ -154,15 +175,15 @@ export interface MinpakuOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'CreatedAt'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +205,39 @@ export interface MinpakuOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LicenseNumber'
+       */
+      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OperatorId'
        */
       operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OperatorName'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +253,9 @@ export interface MinpakuOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verified'
+       *   display name: 'VerifiedAt'
        */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WalletAddress'
-       */
-      walletAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.MinpakuOperator';
     status: 'ACTIVE';

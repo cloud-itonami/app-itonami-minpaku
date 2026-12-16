@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace distributeMinpakuTithe {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookingId: {
-      displayName: 'BookingId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    distributedAt: {
+      displayName: 'DistributedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,10 +53,22 @@ export namespace distributeMinpakuTithe {
       nullable: true;
       type: 'boolean';
     };
-    recipientAddress: {
-      displayName: 'RecipientAddress';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    settlementId: {
+      displayName: 'SettlementId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     titheAmountUsdc: {
@@ -65,11 +83,11 @@ export namespace distributeMinpakuTithe {
       nullable: false;
       type: 'string';
     };
-    titheRateBps: {
-      displayName: 'TitheRateBps';
+    titheRate: {
+      displayName: 'TitheRate';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace distributeMinpakuTithe {
   };
 
   /**
-   * Distribute a calculated tithe amount from booking revenue to the designated recipient.
+   * Calculates and distributes the tithe portion from a finalized settlement to the governing organization.
    */
   export interface Params {
-    readonly bookingId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly distributedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +121,17 @@ export namespace distributeMinpakuTithe {
 
     readonly isDistributed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly recipientAddress: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settlementId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly titheAmountUsdc: ActionParam.PrimitiveType<'double'>;
 
     readonly titheId: ActionParam.PrimitiveType<'string'>;
 
-    readonly titheRateBps: ActionParam.PrimitiveType<'integer'>;
+    readonly titheRate: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace distributeMinpakuTithe {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Distribute a calculated tithe amount from booking revenue to the designated recipient.
+     * Calculates and distributes the tithe portion from a finalized settlement to the governing organization.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: distributeMinpakuTithe.Params,
@@ -132,29 +156,32 @@ export namespace distributeMinpakuTithe {
 }
 
 /**
- * Distribute a calculated tithe amount from booking revenue to the designated recipient.
+ * Calculates and distributes the tithe portion from a finalized settlement to the governing organization.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bookingId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} distributedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDistributed]
- * @param {ActionParam.PrimitiveType<"string">} recipientAddress
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [settlementId]
  * @param {ActionParam.PrimitiveType<"double">} titheAmountUsdc
  * @param {ActionParam.PrimitiveType<"string">} titheId
- * @param {ActionParam.PrimitiveType<"integer">} titheRateBps
+ * @param {ActionParam.PrimitiveType<"double">} titheRate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface distributeMinpakuTithe extends ActionDefinition<distributeMinpakuTithe.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'distributeMinpakuTithe';
-    description: 'Distribute a calculated tithe amount from booking revenue to the designated recipient.';
+    description: 'Calculates and distributes the tithe portion from a finalized settlement to the governing organization.';
     displayName: 'Distribute Minpaku Tithe';
     modifiedEntities: {
       MinpakuTithe: {

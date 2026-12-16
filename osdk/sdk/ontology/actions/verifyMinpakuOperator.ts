@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyMinpakuOperator {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    displayName: {
-      displayName: 'DisplayName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,17 +41,41 @@ export namespace verifyMinpakuOperator {
       nullable: false;
       type: 'string';
     };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    licenseNumber: {
+      displayName: 'LicenseNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     operatorId: {
       displayName: 'OperatorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    operatorName: {
+      displayName: 'OperatorName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -65,27 +89,21 @@ export namespace verifyMinpakuOperator {
       nullable: false;
       type: 'string';
     };
-    verified: {
-      displayName: 'Verified';
+    verifiedAt: {
+      displayName: 'VerifiedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    walletAddress: {
-      displayName: 'WalletAddress';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
   };
 
   /**
-   * Verify the identity and wallet binding of a platform operator.
+   * Verifies a minpaku operator's license and regulatory compliance, enabling them to manage listings.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -93,23 +111,29 @@ export namespace verifyMinpakuOperator {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly licenseNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly operatorId: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly operatorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verified: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly walletAddress: ActionParam.PrimitiveType<'string'>;
+    readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Verify the identity and wallet binding of a platform operator.
+     * Verifies a minpaku operator's license and regulatory compliance, enabling them to manage listings.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyMinpakuOperator.Params,
@@ -124,28 +148,31 @@ export namespace verifyMinpakuOperator {
 }
 
 /**
- * Verify the identity and wallet binding of a platform operator.
+ * Verifies a minpaku operator's license and regulatory compliance, enabling them to manage listings.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} licenseNumber
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} operatorId
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} operatorName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} verified
- * @param {ActionParam.PrimitiveType<"string">} walletAddress
+ * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
  */
 export interface verifyMinpakuOperator extends ActionDefinition<verifyMinpakuOperator.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyMinpakuOperator';
-    description: 'Verify the identity and wallet binding of a platform operator.';
+    description: "Verifies a minpaku operator's license and regulatory compliance, enabling them to manage listings.";
     displayName: 'Verify Minpaku Operator';
     modifiedEntities: {
       MinpakuOperator: {

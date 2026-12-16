@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-minpaku
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.minpakushorttermrental.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-minpaku")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2415)
+    (:md/sha256 "98d1d8506bf49ffba7235cfeeba3f91cd6c534ec4e293079a7f17ab66c3ba60c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2112)
+    (:md/sha256 "96105e22f78816773f48787a5112de4ebc5029784aa576fa42a24f8ee1b37196"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6324)
+    (:md/sha256 "c5e71c1feabb6c8f2ddf108219ea68fedddeee2bcfd347daeae24dfee420dd02"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 14193)
+    (:md/sha256 "1ec74e489b024381bdeca1bd0f062e545f472d3276cd0fed8358f5ac76d3c59e"))
+
+)

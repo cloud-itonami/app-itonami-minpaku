@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MinpakuBooking } from './MinpakuBooking.js';
+import type { MinpakuSettlement } from './MinpakuSettlement.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,45 @@ import type {
 
 export namespace MinpakuTithe {
   export type PropertyKeys =
-    | 'bookingId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'distributedAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isDistributed'
-    | 'recipientAddress'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'settlementId'
     | 'titheAmountUsdc'
     | 'titheId'
-    | 'titheRateBps'
+    | 'titheRate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly booking: $SingleLinkAccessor<MinpakuBooking>;
+    readonly settlement: $SingleLinkAccessor<MinpakuSettlement>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DistributedAt'
+     */
+    readonly distributedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,21 @@ export namespace MinpakuTithe {
     /**
      *   property status: active
      *
-     *   display name: 'RecipientAddress'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recipientAddress: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettlementId'
+     */
+    readonly settlementId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +113,9 @@ export namespace MinpakuTithe {
     /**
      *   property status: active
      *
-     *   display name: 'TitheRateBps'
+     *   display name: 'TitheRate'
      */
-    readonly titheRateBps: $PropType['integer'] | undefined;
+    readonly titheRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MinpakuTithe extends $ObjectTypeDefinition {
     strictProps: MinpakuTithe.StrictProps;
     requiredProps: 'titheId';
     apiName: 'MinpakuTithe';
-    description: 'A tithe (tithe) distribution record derived from booking revenue.';
+    description: 'A tithe distribution record representing a percentage of settlement revenue allocated to the governing organization.';
     displayName: 'Minpaku Tithe';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface MinpakuTithe extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      booking: $ObjectMetadata.Link<MinpakuBooking, false>;
+      settlement: $ObjectMetadata.Link<MinpakuSettlement, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'titheId';
@@ -161,15 +182,21 @@ export interface MinpakuTithe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DistributedAt'
+       */
+      distributedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,21 @@ export interface MinpakuTithe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecipientAddress'
+       *   display name: 'OntologyVerificationState'
        */
-      recipientAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettlementId'
+       */
+      settlementId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +254,9 @@ export interface MinpakuTithe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TitheRateBps'
+       *   display name: 'TitheRate'
        */
-      titheRateBps: $PropertyDef<'integer', 'nullable', 'single'>;
+      titheRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
